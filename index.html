@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Ulangan</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.progress{
+    text-align:center;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.soal{
+    display:none;
+}
+
+.soal.active{
+    display:block;
+}
+
+.soal h3{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+label:hover{
+    background:#f0f0f0;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+#hasil{
+    text-align:center;
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+#halamanAwal{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+#halamanAwal h1{
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+#halamanAwal p{
+    margin:10px 0;
+    font-size:18px;
+}
+#halamanAwal input{
+    width:250px;
+    padding:8px;
+    margin-top:5px;
+    border:1px solid #aacbee;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div id="hasilPage" style="display:none;">
+    <div class="container">
+        <h1>Quiz Selesai</h1>
+
+        <p id="namaHasil"></p>
+        <p id="kelasHasil"></p>
+        <p id="benarHasil"></p>
+        <p id="nilaiHasil"></p>
+
+        <button onclick="ulangQuiz()">Ulangi Quiz</button>
+    </div>
+</div>
+
+    <div id="halamanAwal">
+    <h1> Quiz Ulangan</h1>
+    <p>Jumlah Soal : 20</p>
+    <p>Waktu : 30 Menit</p>
+
+     
+     <p>
+    Nama :
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+</p>
+
+<p>
+    Kelas :
+    <input type="text" id="kelas" placeholder="Masukkan Kelas">
+</p>
+
+
+    <button onclick="mulaiQuiz()">Mulai Quiz</button>
+</div>
+
+<div class="container" id="quizContainer" style="display:none;">
+
+<h1>Quiz Ulangan</h1>
+
+<div class="progress" id="progress">
+Soal 1 dari 20
+</div>
+
+<div class="progress" id="timer">
+Waktu: 30:00
+</div>
+
+
+
+
+<div class="soal active">
+<h3>1. Tag untuk membuat paragraf adalah...</h3>
+<label><input type="radio" name="q1" value="a"> &lt;h1&gt;</label>
+<label><input type="radio" name="q1" value="b"> &lt;p&gt;</label>
+<label><input type="radio" name="q1" value="c"> &lt;br&gt;</label>
+<label><input type="radio" name="q1" value="d"> &lt;div&gt;</label>
+<label><input type="radio" name="q1" value="e"> &lt;span&gt;</label>
+</div>
+
+<div class="soal">
+<h3>2. Tag untuk membuat hyperlink adalah...</h3>
+<label><input type="radio" name="q2" value="a"> &lt;img&gt;</label>
+<label><input type="radio" name="q2" value="b"> &lt;link&gt;</label>
+<label><input type="radio" name="q2" value="c"> &lt;a&gt;</label>
+<label><input type="radio" name="q2" value="d"> &lt;href&gt;</label>
+<label><input type="radio" name="q2" value="e"> &lt;url&gt;</label>
+</div>
+
+<div class="soal">
+<h3>3. Atribut untuk menentukan alamat tujuan link adalah...</h3>
+<label><input type="radio" name="q3" value="a"> src</label>
+<label><input type="radio" name="q3" value="b"> alt</label>
+<label><input type="radio" name="q3" value="c"> action</label>
+<label><input type="radio" name="q3" value="d"> target</label>
+<label><input type="radio" name="q3" value="e"> href</label>
+</div>
+
+<div class="soal">
+<h3>4. Tag untuk menampilkan gambar adalah...</h3>
+<label><input type="radio" name="q4" value="a"> &lt;image&gt;</label>
+<label><input type="radio" name="q4" value="b"> &lt;pic&gt;</label>
+<label><input type="radio" name="q4" value="c"> &lt;img&gt;</label>
+<label><input type="radio" name="q4" value="d"> &lt;src&gt;</label>
+<label><input type="radio" name="q4" value="e"> &lt;figure&gt;</label>
+</div>
+
+<div class="soal">
+<h3>5. HTML merupakan singkatan dari...</h3>
+<label><input type="radio" name="q5" value="a"> Hyper Text Markup Language</label>
+<label><input type="radio" name="q5" value="b"> Hyper Tool Markup Language</label>
+<label><input type="radio" name="q5" value="c"> Home Text Markup Language</label>
+<label><input type="radio" name="q5" value="d"> Hyper Text Machine Language</label>
+<label><input type="radio" name="q5" value="e"> High Text Markup Language</label>
+</div>
+
+<div class="soal">
+<h3>6. CSS digunakan untuk...</h3>
+<label><input type="radio" name="q6" value="a"> Menyimpan data</label>
+<label><input type="radio" name="q6" value="b"> Membuat database</label>
+<label><input type="radio" name="q6" value="c"> Mengatur tampilan web</label>
+<label><input type="radio" name="q6" value="d"> Menjalankan server</label>
+<label><input type="radio" name="q6" value="e"> Mengelola file</label>
+</div>
+
+<div class="soal">
+<h3>7. Properti CSS untuk mengubah warna teks adalah...</h3>
+<label><input type="radio" name="q7" value="a"> background</label>
+<label><input type="radio" name="q7" value="b"> font-size</label>
+<label><input type="radio" name="q7" value="c"> border</label>
+<label><input type="radio" name="q7" value="d"> color</label>
+<label><input type="radio" name="q7" value="e"> text-align</label>
+</div>
+
+<div class="soal">
+<h3>8. Properti CSS untuk mengubah ukuran huruf adalah...</h3>
+<label><input type="radio" name="q8" value="a"> text-size</label>
+<label><input type="radio" name="q8" value="b"> size</label>
+<label><input type="radio" name="q8" value="c"> font</label>
+<label><input type="radio" name="q8" value="d"> font-size</label>
+<label><input type="radio" name="q8" value="e"> letter-size</label>
+</div>
+
+<div class="soal">
+<h3>9. Selector CSS untuk memilih elemen dengan id "menu" adalah...</h3>
+<label><input type="radio" name="q9" value="a"> .menu</label>
+<label><input type="radio" name="q9" value="b"> *menu</label>
+<label><input type="radio" name="q9" value="c"> #menu</label>
+<label><input type="radio" name="q9" value="d"> menu#</label>
+<label><input type="radio" name="q9" value="e"> @menu</label>
+</div>
+
+<div class="soal">
+<h3>10. Properti CSS untuk memberi warna latar belakang adalah...</h3>
+<label><input type="radio" name="q10" value="a"> bg-color</label>
+<label><input type="radio" name="q10" value="b"> color</label>
+<label><input type="radio" name="q10" value="c"> background-color</label>
+<label><input type="radio" name="q10" value="d"> back-color</label>
+<label><input type="radio" name="q10" value="e"> background</label>
+</div>
+
+<div class="soal">
+<h3>11. JavaScript digunakan untuk...</h3>
+<label><input type="radio" name="q11" value="a"> Mengatur database</label>
+<label><input type="radio" name="q11" value="b"> Membuat halaman web menjadi interaktif</label>
+<label><input type="radio" name="q11" value="c"> Mendesain tampilan</label>
+<label><input type="radio" name="q11" value="d"> Membuat tabel</label>
+<label><input type="radio" name="q11" value="e"> Menyimpan file</label>
+</div>
+
+<div class="soal">
+<h3>12. Cara menampilkan pesan popup di JavaScript adalah...</h3>
+<label><input type="radio" name="q12" value="a"> print()</label>
+<label><input type="radio" name="q12" value="b"> popup()</label>
+<label><input type="radio" name="q12" value="c"> alert()</label>
+<label><input type="radio" name="q12" value="d"> message()</label>
+<label><input type="radio" name="q12" value="e"> show()</label>
+</div>
+
+<div class="soal">
+<h3>13. Penulisan variabel yang benar pada JavaScript adalah...</h3>
+<label><input type="radio" name="q13" value="a"> variable nama;</label>
+<label><input type="radio" name="q13" value="b"> var nama;</label>
+<label><input type="radio" name="q13" value="c"> int nama;</label>
+<label><input type="radio" name="q13" value="d"> string nama;</label>
+<label><input type="radio" name="q13" value="e"> define nama;</label>
+</div>
+
+<div class="soal">
+<h3>14. Untuk menulis ke konsol browser digunakan...</h3>
+<label><input type="radio" name="q14" value="a"> console.write()</label>
+<label><input type="radio" name="q14" value="b"> write.console()</label>
+<label><input type="radio" name="q14" value="c"> browser.log()</label>
+<label><input type="radio" name="q14" value="d"> console.log()</label>
+<label><input type="radio" name="q14" value="e"> log.console()</label>
+</div>
+
+<div class="soal">
+<h3>15. Simbol untuk komentar satu baris pada JavaScript adalah...</h3>
+<label><input type="radio" name="q15" value="a"> ##</label>
+<label><input type="radio" name="q15" value="b"> %%</label>
+<label><input type="radio" name="q15" value="c"> //</label>
+<label><input type="radio" name="q15" value="d"> **</label>
+<label><input type="radio" name="q15" value="e"> &lt;!-- --&gt;</label>
+</div>
+
+<div class="soal">
+<h3>16. PHP adalah bahasa pemrograman yang berjalan di...</h3>
+<label><input type="radio" name="q16" value="a"> Browser</label>
+<label><input type="radio" name="q16" value="b"> Client</label>
+<label><input type="radio" name="q16" value="c"> Server</label>
+<label><input type="radio" name="q16" value="d"> CSS</label>
+<label><input type="radio" name="q16" value="e"> HTML</label>
+</div>
+
+<div class="soal">
+<h3>17. Penulisan awal script PHP yang benar adalah...</h3>
+<label><input type="radio" name="q17" value="a"> &lt;php&gt;</label>
+<label><input type="radio" name="q17" value="b"> &lt;?php</label>
+<label><input type="radio" name="q17" value="c"> &lt;script php&gt;</label>
+<label><input type="radio" name="q17" value="d"> php{}</label>
+<label><input type="radio" name="q17" value="e"> {php}</label>
+</div>
+
+<div class="soal">
+<h3>18. Perintah untuk menampilkan teks pada PHP adalah...</h3>
+<label><input type="radio" name="q18" value="a"> printout</label>
+<label><input type="radio" name="q18" value="b"> display</label>
+<label><input type="radio" name="q18" value="c"> show</label>
+<label><input type="radio" name="q18" value="d"> echo</label>
+<label><input type="radio" name="q18" value="e"> write</label>
+</div>
+
+<div class="soal">
+<h3>19. Variabel pada PHP diawali dengan simbol...</h3>
+<label><input type="radio" name="q19" value="a"> #</label>
+<label><input type="radio" name="q19" value="b"> @</label>
+<label><input type="radio" name="q19" value="c"> &</label>
+<label><input type="radio" name="q19" value="d"> %</label>
+<label><input type="radio" name="q19" value="e"> $</label>
+</div>
+
+<div class="soal">
+<h3>20. Fungsi mysqli_connect() digunakan untuk...</h3>
+<label><input type="radio" name="q20" value="a"> Membuat tabel</label>
+<label><input type="radio" name="q20" value="b"> Menghapus data</label>
+<label><input type="radio" name="q20" value="c"> Menampilkan data</label>
+<label><input type="radio" name="q20" value="d"> Menutup program</label>
+<label><input type="radio" name="q20" value="e"> Menghubungkan PHP ke database</label>
+</div>
+
+<form id="quizForm">
+    <div class="btn-group">
+    <button type="button" onclick="prevSoal()">Sebelumnya</button>
+    <button type="button" id="nextBtn" onclick="nextSoal()">Berikutnya</button>
+</div>
+
+</form>
+
+<div id="hasil"></div>
+
+</div>
+
+<script>
+const soal = document.querySelectorAll(".soal");
+let current = 0;
+   
+
+  let waktu = 30 * 60; // 30 menit
+let countdown;
+
+function mulaiTimer(){
+
+    countdown = setInterval(function(){
+
+        let menit = Math.floor(waktu / 60);
+        let detik = waktu % 60;
+
+        document.getElementById("timer").innerHTML =
+        "Waktu: " +
+        String(menit).padStart(2,"0") +
+        ":" +
+        String(detik).padStart(2,"0");
+
+        waktu--;
+
+        if(waktu < 0){
+            clearInterval(countdown);
+            alert("Waktu habis!");
+            cekNilai();
+        }
+
+    },1000);
+
+}
+
+function mulaiQuiz(){
+
+    
+
+
+    document.getElementById("halamanAwal").style.display = "none";
+    document.getElementById("quizContainer").style.display = "block";
+
+    if(document.getElementById("timer")){
+        mulaiTimer();
+    }
+
+}
+
+
+function tampilSoal(index){
+    soal.forEach(s => s.classList.remove("active"));
+    soal[index].classList.add("active");
+
+    document.getElementById("progress").innerHTML =
+    "Soal " + (index+1) + " dari 20";
+
+    if(index === soal.length-1){
+        document.getElementById("nextBtn").innerHTML = "Selesai";
+    }else{
+        document.getElementById("nextBtn").innerHTML = "Berikutnya";
+    }
+}
+
+function nextSoal(){
+    if(current < soal.length-1){
+        current++;
+        tampilSoal(current);
+    }else{
+        cekNilai();
+    }
+}
+
+
+function prevSoal(){
+    if(current > 0){
+        current--;
+        tampilSoal(current);
+    }
+}
+
+function cekNilai(){
+
+    clearInterval(countdown);
+
+    let benar = {
+        q1:"b", q2:"c", q3:"e", q4:"c", q5:"a",
+        q6:"c", q7:"d", q8:"d", q9:"c", q10:"c",
+        q11:"b", q12:"c", q13:"b", q14:"d", q15:"c",
+        q16:"c", q17:"b", q18:"d", q19:"e", q20:"e"
+    };
+
+    let skor = 0;
+
+    for(let key in benar){
+        let jawaban =
+        document.querySelector('input[name="'+key+'"]:checked');
+
+        if(jawaban && jawaban.value === benar[key]){
+            skor++;
+        }
+    }
+
+    let nilai = (skor / 20) * 100;
+
+    document.getElementById("quizContainer").style.display = "none";
+
+    document.getElementById("hasilPage").style.display = "block";
+
+    document.getElementById("namaHasil").innerHTML =
+    "Nama : " + document.getElementById("nama").value;
+
+    document.getElementById("kelasHasil").innerHTML =
+    "Kelas : " + document.getElementById("kelas").value;
+
+    document.getElementById("benarHasil").innerHTML =
+    "Jawaban Benar : " + skor + "/20";
+
+    document.getElementById("nilaiHasil").innerHTML =
+    "Nilai : " + nilai;
+}
+function ulangQuiz(){
+
+    clearInterval(countdown);
+
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio){
+        radio.checked = false;
+    });
+
+    current = 0;
+    tampilSoal(current);
+
+    waktu = 30 * 60;
+
+    document.getElementById("hasilPage").style.display = "none";
+    document.getElementById("halamanAwal").style.display = "block";
+}
+</script>
+</body>
+</html>
